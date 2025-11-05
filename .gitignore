@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+# package-lock.json should be committed for reproducible builds
+
+# Build outputs
+dist/
+*.js
+*.d.ts
+*.js.map
+!jest.config.js
+
+# CDK
+cdk.out/
+.cdk.staging/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Test
+coverage/
+.nyc_output/
+
+# Temporary files
+*.tmp
+*.temp
+browser-trust-policy.json
+browser-role-policy.json
+*.pem
+
+# AWS
+.aws-sam/
+
+# Claude Code
+.claude/
+
+# Work directory
+.work/
+
+docs/

@@ -1,0 +1,9 @@
+# Ignore everything except what we need
+*
+
+# Allow only the built custom node
+!n8n-nodes/dist/**
+!n8n-nodes/package.json
+
+# Node modules will be installed in the container
+n8n-nodes/dist/node_modules/

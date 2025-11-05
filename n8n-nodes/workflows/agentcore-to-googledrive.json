@@ -1,0 +1,90 @@
+{
+  "name": "AgentCore Browser → Google Drive",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-1234-5678-90ab-cdef12345678",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeActions",
+        "actions": [
+          {
+            "type": "goto",
+            "url": "https://example.com"
+          },
+          {
+            "type": "getText",
+            "selector": "h1",
+            "key": "pageTitle"
+          },
+          {
+            "type": "screenshot",
+            "fullPage": true
+          }
+        ]
+      },
+      "id": "b2c3d4e5-2345-6789-01bc-def123456789",
+      "name": "AgentCore Browser",
+      "type": "n8n-nodes-agentcore-browser.agentCoreBrowser",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "credentials": {
+        "agentCoreAwsApi": {
+          "id": "1",
+          "name": "AgentCore AWS API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "name": "=screenshot-{{ $json.extractedData.pageTitle }}-{{ $now.format('yyyy-MM-dd-HHmmss') }}.png",
+        "resolveData": true,
+        "options": {
+          "parents": []
+        }
+      },
+      "id": "c3d4e5f6-3456-7890-12cd-ef1234567890",
+      "name": "Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [680, 300],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "2",
+          "name": "Google Drive (AgentCore Browser)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "AgentCore Browser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AgentCore Browser": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}

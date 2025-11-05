@@ -1,0 +1,22 @@
+*
+!dist/**
+!package.json
+!README.md
+!LICENSE
+
+# Development files
+*.ts
+!*.d.ts
+tsconfig.json
+.eslintrc.js
+.prettierrc
+
+# IDE
+.vscode/
+.idea/
+
+# Testing
+*.spec.ts
+*.test.ts
+coverage/
+jest.config.js

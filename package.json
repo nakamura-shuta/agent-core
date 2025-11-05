@@ -1,0 +1,36 @@
+{
+  "name": "n8n-agentcore-browser",
+  "version": "1.0.0",
+  "description": "n8n with Amazon Bedrock AgentCore Browser - CDK Infrastructure",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint infrastructure --ext .ts",
+    "format": "prettier --write 'infrastructure/**/*.ts' 'n8n-nodes/**/*.ts'"
+  },
+  "keywords": [
+    "aws",
+    "cdk",
+    "ecs",
+    "fargate",
+    "agentcore",
+    "browser",
+    "automation",
+    "n8n",
+    "bedrock"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.17.6",
+    "@typescript-eslint/eslint-plugin": "^8.11.0",
+    "@typescript-eslint/parser": "^8.11.0",
+    "eslint": "^9.13.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

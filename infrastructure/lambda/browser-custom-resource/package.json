@@ -1,0 +1,18 @@
+{
+  "name": "browser-custom-resource",
+  "version": "1.0.0",
+  "description": "Lambda function for AgentCore Browser Custom Resource",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-agentcore-control": "^3.916.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

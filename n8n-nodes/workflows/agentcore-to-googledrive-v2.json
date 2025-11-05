@@ -1,0 +1,62 @@
+{
+  "name": "AgentCore Browser → Google Drive",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "executeActions",
+        "actions": "[\n  {\n    \"type\": \"goto\",\n    \"url\": \"https://example.com\"\n  },\n  {\n    \"type\": \"getText\",\n    \"selector\": \"h1\",\n    \"key\": \"pageTitle\"\n  },\n  {\n    \"type\": \"screenshot\",\n    \"fullPage\": true\n  }\n]"
+      },
+      "id": "agentcore-browser-001",
+      "name": "AgentCore Browser",
+      "type": "n8n-nodes-agentcore-browser.agentCoreBrowser",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "name": "={{ \"screenshot-\" + $json.extractedData.pageTitle + \"-\" + $now.format(\"yyyy-MM-dd-HHmmss\") + \".png\" }}",
+        "resolveData": true,
+        "options": {}
+      },
+      "id": "google-drive-001",
+      "name": "Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [680, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "AgentCore Browser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AgentCore Browser": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}
